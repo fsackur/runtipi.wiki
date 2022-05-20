@@ -37,9 +37,9 @@ When you have finished developing and stopped the server, the apps you've instal
 1. Create a new branch with the name of the app you want to add
 `git checkout -b app/<name_of_the_app>`
 2. Inside the `apps` folder create a new folder for your app.
-3. Create a new config.json file inside the newly create folder
+3. Create a new `config.json` file inside the newly create folder
 
-```JSON with comments
+```JSON
 {
   "name": "My super app",
   "available": true,
@@ -78,7 +78,7 @@ services:
 ### User defined environment variables
 Sometimes an app is requiring more info to run it such as passwords or username. You can leverage the `form_fields` property in the `config.json` file to ask such information. Let's take for example Nextcloud. The image requires a username and password. We can simply add two fields in the config.json that will be presented to the user before installing
 
-```
+```JSON
 {
   ...
   "form_fields": {
