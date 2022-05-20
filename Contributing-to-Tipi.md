@@ -74,3 +74,68 @@ services:
     networks:
       - tipi_main_network
 ```
+
+### User defined environment variables
+Sometimes an app is requiring more info to run it such as passwords or username. You can leverage the `form_fields` property in the `config.json` file to ask such information. Let's take for example Nextcloud. The image requires a username and password. We can simply add two fields in the config.json that will be presented to the user before installing
+
+```
+{
+  ...
+  "form_fields": {
+    "username": {
+      "type": "text",
+      "label": "Username",
+      "max": 50,
+      "min": 3,
+      "required": true,
+      "env_variable": "NEXTCLOUD_ADMIN_USER"
+    },
+    "password": {
+      "type": "password",
+      "label": "Password",
+      "max": 50,
+      "min": 3,
+      "required": true,
+      "env_variable": "NEXTCLOUD_ADMIN_PASSWORD"
+    }
+  }
+}
+```
+
+You can choose between different types of fields. The app will automatically validate the user input before submitting.
+
+| Type         | Description     | Example value |
+|--------------|-----------------|------------|
+| **text**     | Just a string of text      | username       |
+| **password** | Will be hidden on typing  | password       |
+| **email** | An email address | test@example.org |
+| **number** | Any number | 123 |
+| **fqdn** | Fully qualified domain name | example.org |
+| **ip** | Any valid ipv4 address | 192.168.2.100 |
+| **fqdnip** | Combination between ip and fqdn | 192.168.2.100 or example.org |
+
+You can also define a min and max length of input with the corresponding properties.
+The `env_variable` property is the name of the variable you'll use in your `docker-compose.yml` file. Be sure to have a unique name.
+
+So if we take the Nextcloud example again, this is how you would use the `form_fields` inside your compose file.
+
+```yml
+version: "3.7"
+
+services:
+  nextcloud:
+    container_name: nextcloud
+    image: nextcloud:23.0.3-apache
+    restart: unless-stopped
+    ports:
+      - ${APP_PORT}:80
+    volumes:
+      - ${APP_DATA_DIR}/data/nextcloud:/var/www/html
+    environment:
+      - NEXTCLOUD_ADMIN_USER=${NEXTCLOUD_ADMIN_USER}
+      - NEXTCLOUD_ADMIN_PASSWORD=${NEXTCLOUD_ADMIN_PASSWORD}
+```
+
+`NEXTCLOUD_ADMIN_USER` and `NEXTCLOUD_ADMIN_PASSWORD` are coming from the user inputs.
+
+### Default data folder
