@@ -1,3 +1,3 @@
-# Running Tipi locally for development
+# Running locally for dev
 
 # Adding a new app
