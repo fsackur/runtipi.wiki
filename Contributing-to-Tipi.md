@@ -55,6 +55,8 @@ When you have finished developing and stopped the server, the apps you've instal
 
 ```
 
+Choose a port which is not already used by another app. [See list](https://docs.google.com/spreadsheets/d/13U8MNCOiQjR4XohNCl9-CrmqS8_CA-oFEy3wrnJBJks/edit?usp=sharing)
+
 4. In the same folder, create a `docker-compose.yml` file with your app config.
 
 ```yml
@@ -139,3 +141,24 @@ services:
 `NEXTCLOUD_ADMIN_USER` and `NEXTCLOUD_ADMIN_PASSWORD` are coming from the user inputs.
 
 ### Default data folder
+If your app requires default files or configuration, you can easily provide those by creating a `data` folder beside the app config.
+
+```
+├── apps
+    |-- my-app
+        |-- config.json
+        |-- data
+        |   |-- anything.conf
+        |-- docker-compose.yml    
+```
+
+Anything placed under data will be copied over `app-data/<app-id>/data`
+Then you can mount those files inside your compose file.
+
+```yml
+my-app:
+    container_name: my-app
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data:/var/lib/config # Will mount the folder with `anything.conf` inside
+```
