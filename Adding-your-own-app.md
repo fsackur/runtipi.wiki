@@ -4,7 +4,7 @@
 - The app you want to add has an official and maintained docker image
 
 ### 1. Fork the repo
-In order to open a pull request you need to fork the repo. Start by clicking the "Fork" button in the upper right corner of this page.
+In order to open a pull request you need to fork the repo. Visit the official [App Store repo](https://github.com/meienberger/runtipi-appstore) and start by clicking the "Fork" button in the upper right corner of the page.
 This will create a new repository with your name and an identical structure to the original repo.
 
 ### 2. Clone the repo locally
