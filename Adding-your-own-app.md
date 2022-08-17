@@ -1,20 +1,20 @@
 > ⚠️ In order to proceed you should be familiar working with the Terminal and Git.
-#### Prerequisites
+### Prerequisites
 - The app you want to add is free and open-source
 - The app you want to add has an official and maintained docker image
 
-#### 1. Fork the repo
+### 1. Fork the repo
 In order to open a pull request you need to fork the repo. Start by clicking the "Fork" button in the upper right corner of this page.
 This will create a new repository with your name and an identical structure to the original repo.
 
-#### 2. Clone the repo locally
+### 2. Clone the repo locally
 On your computer clone the repo you just forked.
 
 ```bash
 git clone https://<your-github-username>/meienberger/runtipi-appstore
 ```
 
-#### 3. Create a new branch for your app
+### 3. Create a new branch for your app
 Navigate to the repoisitory you just cloned.
 
 ```bash
@@ -27,7 +27,7 @@ Create a new branch for your app.
 git checkout -b app/<app-name>
 ```
 
-#### 4. Create the app files
+### 4. Create the app files
 Each app requires at least the following files:
 - A `docker-compose.yml` file to run your app
 - A `config.json` file to configure your app
@@ -83,7 +83,7 @@ You'll also need to create a `metadata` folder and inside put the following file
 - `description.md` - Long description of the app in markdown format. (see other apps for inspiration)
 - `logo.jpg` - Logo of the app in jpg format (512 x 512px)
 
-#### 5. User defined environment variables
+### 5. User defined environment variables
 Sometimes an app is requiring more info to run it such as passwords or username. You can leverage the `form_fields` property in the `config.json` file to ask such information. Let's take for example Nextcloud. The image requires a username and password. We can simply add two fields in the config.json that will be presented to the user before installing.
 
 ```JSON
@@ -147,7 +147,7 @@ services:
 
 `NEXTCLOUD_ADMIN_USER` and `NEXTCLOUD_ADMIN_PASSWORD` are coming from the user inputs.
 
-#### 6. Default data folder
+### 6. Default data folder
 If your app requires default files or configuration, you can easily provide those by creating a `data` folder beside the app config.
 
 ```
@@ -173,7 +173,7 @@ my-app:
       - ${APP_DATA_DIR}/data:/var/lib/config # Will mount the folder with `anything.conf` inside
 ```
 
-#### 7. Commit your changes
+### 7. Commit your changes
 Once you're done, you can commit your changes to the repository.
 
 ```bash
@@ -182,7 +182,7 @@ git commit -m "Add my-app"
 git push origin master
 ```
 
-#### 8. Submit a Pull Request
+### 8. Submit a Pull Request
 You can now submit a pull request to the repository.
 - On GitHub, visit your repository and click on the "Pull requests" tab.
 - Click on "New pull request" and fill in the title and description.
