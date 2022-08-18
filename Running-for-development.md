@@ -1,4 +1,3 @@
-# Running locally for dev
 ### Prerequisites
 - Docker desktop up to date and running. Instructions: [Install Docker Engine](https://docs.docker.com/engine/install/)
 - Docker-compose
