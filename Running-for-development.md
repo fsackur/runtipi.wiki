@@ -31,3 +31,9 @@ Create a `settings.json` file in the `state` folder (`runtipi/state/settings.jso
   "appsRepoUrl": "https://github.com/meienberger/runtipi-appstore.git",
 }
 ```
+
+If you need to be on a different branch than the main one in your repo, go in the repository directory `cd ./repos/<generated-id>` and checkout your branch.
+
+```bash
+git checkout mybranch
+```
