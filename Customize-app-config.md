@@ -10,13 +10,15 @@ An alternative approach to mounting a volume into an app would be to symlink you
 
 In this example we're going to add environment variables to the `Pihole` app and mount the `/cellar` volume into the `Jellyfin` app.
 
-To determine what env var to set to customize the `Pihole` container, we look at `runtipi/apps/pihole/docker-compose.yml`:
+To determine how to set environment variables to customize the `Pihole` container, we look at `runtipi/apps/pihole/docker-compose.yml`:
 ```
 ports:
   - ${NETWORK_INTERFACE:-0.0.0.0}:53:53/tcp
   - ${NETWORK_INTERFACE:-0.0.0.0}:53:53/udp
   - ${NETWORK_INTERFACE:-0.0.0.0}:${APP_PORT}:80
 ```
+
+From this, we know that we need to set the `NETWORK_INTERFACE` variable.
 
 > Don't edit the files in the `apps` folder directly; they will be overwritten on update.
 
@@ -81,17 +83,17 @@ ports:
     # ./scripts/app.sh start pihole
     ```
 
-    Test Jellyfin by opening the app and configuring a library. You should now see your mounted volume.
+    - Test Jellyfin by opening the app and configuring a library. You should now see your mounted volume.
+    - Test Pihole with a DNS query to the new IP address:
+        ```
+        # nslookup google.com 10.20.0.53
 
-    ```
-    # nslookup google.com 10.20.0.53
+        Server:         10.20.0.53
+        Address:        10.20.0.53#53
 
-    Server:         10.20.0.53
-    Address:        10.20.0.53#53
-
-    Non-authoritative answer:
-    Name:   google.com
-    Address: 142.250.200.46
-    Name:   google.com
-    Address: 2a00:1450:4009:822::200e
-    ```
+        Non-authoritative answer:
+        Name:   google.com
+        Address: 142.250.200.46
+        Name:   google.com
+        Address: 2a00:1450:4009:822::200e
+        ```
