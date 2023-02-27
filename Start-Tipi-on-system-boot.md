@@ -1,5 +1,3 @@
-# Start Tipi on system boot
-
 These steps assume a `systemd` distro (the majority of common Linux distributions use `systemd` as the init manager). To determine whether your system uses `systemd`, run the command `sudo systemctl status` - if it displays a tree of daemons, you have `systemd`.
 
 ## Add Tipi to systemd
