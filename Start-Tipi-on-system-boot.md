@@ -2,7 +2,7 @@ These steps assume a `systemd` distro (the majority of common Linux distribution
 
 ### Add Tipi to systemd
 
-1. Create a service configuration file in `/etc/systemd`:
+1. Create a service configuration file in `/etc/systemd/system`:
     ```
     # sudo touch /etc/systemd/system/tipi.service
     ```
